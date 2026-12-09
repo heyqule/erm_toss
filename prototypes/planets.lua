@@ -696,8 +696,6 @@ for key, prop in pairs(aiur_unit_probabilities) do
 end
 
 
-
-
 local fulgora_lightning_replacement = util.table.deepcopy(data.raw['lightning']['lightning'])
 fulgora_lightning_replacement.name = 'enemy_erm_toss--fulgora-lightning'
 local fulgora_unit_probabilities = {
@@ -738,8 +736,64 @@ for key, prop in pairs(fulgora_unit_probabilities) do
         }
     )
 end
+
+--- Aiur's boss lightning
+local aiur_boss_lightning = util.table.deepcopy(data.raw['lightning']['lightning'])
+aiur_boss_lightning.name = 'enemy_erm_toss--aiur-boss-lightning'
+aiur_boss_lightning.damage = { amount = 2000, type = "electric" }
+aiur_boss_lightning.energy = "5000MJ"
+
+local aiur_boss_unit_probabilities = {
+    [ERM_TOSS.MOD_NAME.."--zealot--6"] = 1,
+    [ERM_TOSS.MOD_NAME.."--dragoon--6"] = 1,
+    [ERM_TOSS.MOD_NAME.."--shuttle--6"] = 0.25,
+    [ERM_TOSS.MOD_NAME.."--corsair--6"] = 0.25,
+    [ERM_TOSS.MOD_NAME.."--darktemplar--6"] = 0.25,
+    [ERM_TOSS.MOD_NAME.."--templar--6"] = 0.25,
+    [ERM_TOSS.MOD_NAME.."--reaver--6"] = 0.1,
+    [ERM_TOSS.MOD_NAME.."--shuttle--6"] = 0.1,
+    [ERM_TOSS.MOD_NAME.."--invis_darktemplar--6"] = 0.1,
+    [ERM_TOSS.MOD_NAME.."--archon--6"] = 0.1,
+    [ERM_TOSS.MOD_NAME.."--carrier--6"] = 0.1,
+}
+
+for key, prop in pairs(aiur_boss_unit_probabilities) do
+    table.insert(aiur_boss_lightning.strike_effect.action_delivery.target_effects,
+            {
+                type = "nested-result",
+                probability = prop,
+                action = {
+                    type = "direct",
+                    action_delivery = {
+                        type = "instant",
+                        target_effects = {
+                            {
+                                type = "create-entity",
+                                entity_name = key,
+                                offset_deviation = {{-8, -8}, {8, 8}},
+                                offsets = {
+                                    {0, 0}
+                                },
+                                trigger_created_entity = true,
+                                find_non_colliding_position = true,
+                                non_colliding_search_radius = 8,
+                                non_colliding_search_precision = 2,
+                            },
+                            {
+                                type = "create-explosion",
+                                entity_name = "protoss--recall-80",
+                            }
+                        }
+                    }
+                }
+            }
+    )
+end
+
+
 data:extend({
     aiur_lightning,
+    aiur_boss_lightning,
     fulgora_lightning_replacement,
     --- Planet
     {
