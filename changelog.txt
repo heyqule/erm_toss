@@ -1,4 +1,15 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.7
+Date: 2026-12-09
+
+  Changes:
+    - Added boss assisted spawners when boss spawns.
+    - When boss assisted spawners, it spawn an aiur boss lightning near the radar.  This lightning ignore lightning rods and spawn units.
+
+  Bugfixes:
+    - Fixed a crash with protoss boss.
+
+---------------------------------------------------------------------------------------------------
 Version: 2.1.6
 Date: 2026-10-06
 

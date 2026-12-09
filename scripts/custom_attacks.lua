@@ -10,6 +10,13 @@ local ERMConfig = require("__enemyracemanager__/lib/global_config")
 local ERM_TOSS = require("__erm_toss__/global")
 local CustomAttacks = CustomAttackHelper
 
+local update_boss_data = function()
+    if not storage.boss_data or not storage.boss_data.entity or storage.boss_data_cache_time + 3600 < game.tick then
+        storage.boss_data_cache_time = game.tick
+        storage.boss_data = remote.call("enemyracemanager","get_boss_data")
+    end
+end
+
 function CustomAttacks.process_probe(event)
     CustomAttackHelper.build(event, ERM_TOSS.MOD_NAME, CustomAttackHelper.get_unit(ERM_TOSS.MOD_NAME, "construction_buildings"))
     event.source_entity.destroy()
@@ -157,6 +164,56 @@ function CustomAttacks.process_crystal(event)
     end
 
         CustomAttackHelper.drop_unit(event, ERM_TOSS.MOD_NAME, unit_name, amount)
+end
+
+-- Spawn 4 support spawner structures
+function CustomAttacks.boss_spawned(event)
+    if not event.source_entity then
+        return
+    end
+
+    local boss_entity = event.source_entity
+    if boss_entity.force.name ~= ERM_TOSS.FORCE_NAME then
+        return
+    end
+
+    local position = boss_entity.position
+
+    local positions = {
+        {x = 16, y = 16},
+        {x = 16, y = -16},
+        {x = -16, y = 16},
+        {x = -16, y = -16}
+    }
+
+    local race_settings = CustomAttacks.get_race_settings(ERM_TOSS.FORCE_NAME, true)
+    local assisted_spawner_name = race_settings.boss_assisted_spawner
+    for _, offset in ipairs(positions) do
+        local entity = CustomAttacks.boss_build(event, ERM_TOSS.FORCE_NAME, assisted_spawner_name,
+                {x = position.x + offset.x, y = position.y + offset.y})
+    end
+end
+
+function CustomAttacks.boss_assisted_spawner_dies(event)
+    local spawner_entity = event.source_entity
+    if not spawner_entity then
+        return
+    end
+
+    update_boss_data()
+    if not storage.boss_data or
+            not storage.boss_data.radar or
+            not storage.boss_data.radar.valid then
+        return
+    end
+
+    local surface = spawner_entity.surface
+    local position = storage.boss_data.radar.position
+
+    surface.create_entity{
+        name = "enemy_erm_toss--aiur-lightning", 
+        position = {position.x + math.random(-16, 16), position.y + math.random(-16,16)}
+    }
 end
 
 return CustomAttacks

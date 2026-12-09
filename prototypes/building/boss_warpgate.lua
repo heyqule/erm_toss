@@ -127,7 +127,19 @@ function ErmToss.make_boss_wrapgate(level, boss_data)
                     type = "script",
                     effect_id = ERM_TOSS.TRIGGER_BOSS_DIES,
                 }
-            }
+            },
+            created_effect = {
+                type = "direct",
+                action_delivery = {
+                    type = "instant",
+                    source_effects = {
+                        {
+                            type = "script",
+                            effect_id = ERM_TOSS.TRIGGER_BOSS_SPAWNED
+                        }
+                    }
+                }
+            },
         }
     })
 end
