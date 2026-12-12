@@ -134,7 +134,7 @@ function ErmToss.make_boss_wrapgate(level, boss_data)
                     source_effects = {
                         {
                             type = "script",
-                            effect_id = ERM_TOSS.TRIGGER_BOSS_SPAWNED
+                            effect_id = TRIGGER_BOSS_SPAWNED
                         }
                     }
                 }

@@ -740,21 +740,21 @@ end
 --- Aiur's boss lightning
 local aiur_boss_lightning = util.table.deepcopy(data.raw['lightning']['lightning'])
 aiur_boss_lightning.name = 'enemy_erm_toss--aiur-boss-lightning'
-aiur_boss_lightning.damage = { amount = 2000, type = "electric" }
+aiur_lightning.damage = 2000
 aiur_boss_lightning.energy = "5000MJ"
 
 local aiur_boss_unit_probabilities = {
-    [ERM_TOSS.MOD_NAME.."--zealot--6"] = 1,
-    [ERM_TOSS.MOD_NAME.."--dragoon--6"] = 1,
-    [ERM_TOSS.MOD_NAME.."--shuttle--6"] = 0.25,
-    [ERM_TOSS.MOD_NAME.."--corsair--6"] = 0.25,
-    [ERM_TOSS.MOD_NAME.."--darktemplar--6"] = 0.25,
-    [ERM_TOSS.MOD_NAME.."--templar--6"] = 0.25,
-    [ERM_TOSS.MOD_NAME.."--reaver--6"] = 0.1,
-    [ERM_TOSS.MOD_NAME.."--shuttle--6"] = 0.1,
-    [ERM_TOSS.MOD_NAME.."--invis_darktemplar--6"] = 0.1,
-    [ERM_TOSS.MOD_NAME.."--archon--6"] = 0.1,
-    [ERM_TOSS.MOD_NAME.."--carrier--6"] = 0.1,
+    [MOD_NAME.."--zealot--6"] = 1,
+    [MOD_NAME.."--dragoon--6"] = 1,
+    [MOD_NAME.."--shuttle--6"] = 0.25,
+    [MOD_NAME.."--corsair--6"] = 0.25,
+    [MOD_NAME.."--darktemplar--6"] = 0.25,
+    [MOD_NAME.."--templar--6"] = 0.25,
+    [MOD_NAME.."--reaver--6"] = 0.1,
+    [MOD_NAME.."--shuttle--6"] = 0.1,
+    [MOD_NAME.."--invis_darktemplar--6"] = 0.1,
+    [MOD_NAME.."--archon--6"] = 0.1,
+    [MOD_NAME.."--carrier--6"] = 0.1,
 }
 
 for key, prop in pairs(aiur_boss_unit_probabilities) do
